@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>Tambah Pasien</h3>
+
+<form method="POST">
+
+    <input name="nama" placeholder="Nama" class="form-control mb-2">
+    <input name="tanggal_lahir" type="date" class="form-control mb-2">
+    <input name="alamat" placeholder="Alamat" class="form-control mb-2">
+    <input name="no_wa" placeholder="No WA" class="form-control mb-2">
+    <input name="bb" placeholder="Berat Badan" class="form-control mb-2">
+    <input name="tb" placeholder="Tinggi Badan" class="form-control mb-2">
+
+    <button class="btn btn-success">Simpan</button>
+
+</form>
+
+{% endblock %}

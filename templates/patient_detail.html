@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>👤 {{ patient["nama"] }}</h3>
+
+<a href="/upload/{{ patient[0] }}" class="btn btn-primary mb-3">+ Upload Media</a>
+
+<hr>
+
+{% for m in media %}
+
+<div class="card mb-3">
+    <div class="card-body">
+
+        <p><b>Tanggal:</b> {{ m[4] }}</p>
+
+        {% if m[3] == "foto" %}
+            <img src="/uploads/{{ m[2] }}" width="250">
+        {% elif m[3] == "video" %}
+            <video width="250" controls>
+                <source src="/uploads/{{ m[2] }}">
+            </video>
+        {% elif m[3] == "stl" %}
+            <a href="/uploads/{{ m[2] }}">Download STL</a>
+        {% endif %}
+
+        <p>
+        BB: {{ m["bb"] }} kg | TB: {{ m["tb"] }} cm
+<br>
+{{ m["catatan"] }}
+
+    </div>
+</div>
+
+{% endfor %}
+
+<!-- 🔹 KANAN: DETAIL PASIEN -->
+    <div class="col-md-5">
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <h5>👤Pasien</h5>
+                <hr>
+
+                <p><b>Nama:</b> {{ patient[2] }}</p>
+                <p><b>Tanggal Lahir:</b> {{ patient[3] }}</p>
+                <p><b>Alamat:</b> {{ patient[4] }}</p>
+                <p><b>No WA:</b> {{ patient[5] }}</p>
+                <p><b>Berat Badan:</b> {{ patient[6] }} kg</p>
+                <p><b>Tinggi Badan:</b> {{ patient[7] }} cm</p>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+{% endblock %}
+

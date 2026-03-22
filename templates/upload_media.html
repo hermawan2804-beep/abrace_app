@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row">
+
+    <!-- 🔹 KIRI: FORM -->
+    <div class="col-md-7">
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <h4 class="mb-3">📤 Upload Media</h4>
+
+                <form method="POST" enctype="multipart/form-data">
+
+                    <div class="mb-3">
+                        <label>Tanggal</label>
+                        <input type="date" name="tanggal" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Berat Badan</label>
+                        <input type="number" name="bb" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Tinggi Badan</label>
+                        <input type="number" name="tb" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Catatan</label>
+                        <textarea name="catatan" class="form-control"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Jenis File</label>
+                        <select name="jenis" class="form-control">
+                            <option value="foto">Foto</option>
+                            <option value="video">Video</option>
+                            <option value="stl">STL</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Upload File</label>
+                        <input type="file" name="file" class="form-control" required>
+                    </div>
+
+                    <button class="btn btn-primary">Upload</button>
+                    <a href="/patient/{{ patient[0] }}" class="btn btn-secondary">Kembali</a>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 🔹 KANAN: DETAIL PASIEN -->
+    <div class="col-md-5">
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <h5>👤Pasien</h5>
+                <hr>
+
+                <p><b>Nama:</b> {{ patient[2] }}</p>
+                <p><b>Tanggal Lahir:</b> {{ patient[3] }}</p>
+                <p><b>Alamat:</b> {{ patient[4] }}</p>
+                <p><b>No WA:</b> {{ patient[5] }}</p>
+                <p><b>Berat Badan:</b> {{ patient[6] }} kg</p>
+                <p><b>Tinggi Badan:</b> {{ patient[7] }} cm</p>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

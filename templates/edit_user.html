@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>Edit User</h3>
+
+<form method="POST">
+    <label>Username</label>
+    <input name="username" value="{{ user[1] }}" class="form-control mb-2">
+
+    <label>Role</label>
+    <select name="role" class="form-control mb-2">
+        <option value="admin" {% if user[3]=='admin' %}selected{% endif %}>Admin</option>
+        <option value="staff" {% if user[3]=='staff' %}selected{% endif %}>Staff</option>
+    </select>
+
+    <button class="btn btn-primary">Update</button>
+</form>
+
+{% endblock %}

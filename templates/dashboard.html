@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>📋 Data Pasien</h3>
+
+<a href="/add_patient" class="btn btn-primary mb-3">+ Tambah Pasien</a>
+
+{% if users %}
+<form method="GET" class="mb-3">
+    <div style="display:flex; gap:10px;">
+        <select name="user" class="form-control">
+            <option value="">-- Semua User --</option>
+            {% for u in users %}
+                <option value="{{ u['username'] }}"
+                    {% if selected_user == u['username'] %}selected{% endif %}>
+                    {{ u['username'] }}
+                </option>
+            {% endfor %}
+        </select>
+        <button class="btn btn-primary">Filter</button>
+    </div>
+</form>
+{% endif %}
+
+<input 
+    type="text" 
+    id="searchInput" 
+    class="form-control mb-3" 
+    placeholder="🔍 Cari nama pasien..."
+>
+
+{% if stats %}
+<div class="mb-3">
+    <h5>📊 Statistik Pasien per User</h5>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        {% for s in stats %}
+            <div class="card p-2">
+                <b>{{ s['user_id'] }}</b><br>
+                {{ s['total'] }} pasien
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<table class="table table-bordered" id="patientTable">
+
+    <tr>
+        <th>Nama pasien</th>
+        <th>User</th>
+        <th>Aksi</th>
+    </tr>
+
+    {% for p in patients %}
+    <tr>
+        
+        <td>{{ p["nama"] }}</td>
+        <td>{{ p["username"] }}</td>
+        
+        <td>
+            <a href="/patient/{{ p["id"] }}" class="btn btn-sm btn-info">Detail</a>
+            <a href="/delete_patient/{{ p["id"] }}" class="btn btn-sm btn-danger">Hapus</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<script>
+document.getElementById("searchInput").addEventListener("keyup", function() {
+    let keyword = this.value.toLowerCase();
+    let rows = document.querySelectorAll("#patientTable tbody tr");
+
+    rows.forEach(row => {
+        let nama = row.children[0].innerText.toLowerCase();
+
+        if (nama.includes(keyword)) {
+            row.style.display = "";
+        } else {
+            row.style.display = "none";
+        }
+    });
+});
+</script>
+
+{% endblock %}

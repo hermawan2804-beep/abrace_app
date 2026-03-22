@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tambah Pasien</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4">
+
+<h2>🧾 Input Data Pasien</h2>
+
+<form method="POST" enctype="multipart/form-data" class="card p-4 shadow-sm">
+
+    <!-- DATA PASIEN -->
+    <h5>Data Pasien</h5>
+
+    <div class="mb-3">
+        <label>Nama</label>
+        <input type="text" name="nama" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label>Tanggal Lahir</label>
+        <input type="date" name="tanggal_lahir" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label>No Telepon</label>
+        <input type="text" name="no_hp" class="form-control">
+    </div>
+
+    <hr>
+
+    <!-- FOTO -->
+    <h5>Data Pemeriksaan</h5>
+
+    <div class="mb-3">
+        <label>Tanggal Foto</label>
+        <input type="date" name="tanggal_foto" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label>Foto Pasien</label>
+        <input type="file" name="foto" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label>Cobb Angle</label>
+        <input type="number" step="0.1" name="cobb" class="form-control">
+    </div>
+
+    <button class="btn btn-success">💾 Simpan</button>
+
+</form>
+
+<br>
+<a href="/" class="btn btn-secondary">Kembali</a>
+
+</div>
+
+</body>
+</html>

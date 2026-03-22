@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3 class="mb-3">👥 Management User</h3>
+
+<!-- FORM TAMBAH USER -->
+<div class="card mb-4">
+    <div class="card-body">
+        <h5>Tambah User</h5>
+
+        <form method="POST" action="/add_user">
+            <input name="username" placeholder="Username" class="form-control mb-2" required>
+            <input name="password" placeholder="Password" type="password" class="form-control mb-2" required>
+
+            <select name="role" class="form-control mb-2">
+                <option value="admin">Admin</option>
+                <option value="staff">Staff</option>
+            </select>
+
+            <button class="btn btn-success">Tambah</button>
+        </form>
+    </div>
+</div>
+
+<!-- TABLE USER -->
+<table class="table table-bordered">
+    <tr>
+        <th>Username</th>
+        <th>Role</th>
+        <th>Aksi</th>
+    </tr>
+
+    {% for u in users %}
+    <tr>
+        <td>{{ u[1] }}</td>
+        <td>{{ u[3] }}</td>
+        <td>
+            <a href="/edit_user/{{ u[0] }}" class="btn btn-warning btn-sm">Edit</a>
+            <a href="/change_password/{{ u[0] }}" class="btn btn-info btn-sm">Password</a>
+            <a href="/delete_user/{{ u[0] }}" class="btn btn-danger btn-sm">Hapus</a>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock %}
